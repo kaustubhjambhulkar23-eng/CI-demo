@@ -9,7 +9,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        version: ['3.16', '3.15']
+        version: ['3.16.0-alpha.2', '3.15.2']
 
     steps:
       - name: code checkout
