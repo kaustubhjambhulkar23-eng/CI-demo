@@ -1,6 +1,10 @@
 name: CI
 
-on: push
+on: 
+  push:
+    branches:
+      - master
+  pull_request:
 
 jobs:
   linting:
@@ -9,7 +13,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        version: ['3.16.0-alpha.2', '3.15.2']
+        version: ['3.12']
 
     steps:
       - name: code checkout
@@ -28,3 +32,21 @@ jobs:
       - name: run flake8
         run: |
           flake8 app.py
+
+  testing:
+    needs: linting
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: code checkout
+        uses: actions/checkout@v3
+
+      - name: setup python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.12'
+
+      - name: run unit test
+        run: |
+          python -m unittest discover
